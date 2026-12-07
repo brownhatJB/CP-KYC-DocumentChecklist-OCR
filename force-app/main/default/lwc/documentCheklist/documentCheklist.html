@@ -1,0 +1,66 @@
+<!--
+  @module            : Real_Estate_Module
+  @description       : LWC component used to attach document to document record
+  @namespace         : 
+  @author            : SREERAM.R
+  @group             : Document Checklist
+  @last modified on  : 12-10-2026
+  @last modified by  : Jouhar C
+-->
+<template>
+  <div class="slds-box">
+    <div class="slds-text-heading_medium slds-var-m-bottom_medium">
+      <strong>Document Checklist</strong>
+    </div>
+    <c-file-upload-data-table key-field="Id" columns={col} data={Docs} draft-values={draftValues} onsave={saveupdate}
+      onrefresh={refreshHandler} hide-checkbox-column onrowaction={handleRowAction}>
+    </c-file-upload-data-table>
+  </div>
+    <template if:true={isModalOpen}>
+    <section
+      role="dialog"
+      tabindex="-1"
+      aria-labelledby="modal-heading-01"
+      aria-modal="true"
+      aria-describedby="modal-content-id-1"
+      class="slds-modal slds-fade-in-open"
+    >
+      <div class="slds-modal__container">
+        <header class="slds-modal__header">
+
+          <h2
+            id="modal-heading-01"
+            class="slds-text-heading_medium slds-hyphenate"
+          >
+            Document Incomplete
+          </h2>
+        </header>
+        <div
+          class="slds-modal__content slds-var-p-around_medium"
+          id="modal-content-id-1"
+        >
+          <lightning-card>
+<lightning-record-edit-form
+  record-id={DocumentId}
+  object-api-name="Document__c"
+  onsubmit={handleSubmit}
+>
+  <lightning-input-field field-name="Incomplete_Reason__c" required></lightning-input-field>
+  <lightning-button type="submit" label="Save" variant="brand"></lightning-button>
+</lightning-record-edit-form>
+          </lightning-card>
+        </div>
+        <footer class="slds-modal__footer">
+          <button
+            class="slds-button slds-button_neutral"
+            onclick={closeModal}
+            title="Cancel"
+          >
+            <label>Close</label>
+          </button>
+        </footer>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+</template>
