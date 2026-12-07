@@ -7,6 +7,10 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
+		<members>Document_OCR_KYC</members>
+		<name>Flow</name>
+	</types>
+	<types>
 		<members>allDocuments</members>
 		<members>documentCheklist</members>
 		<members>documentUpload</members>
